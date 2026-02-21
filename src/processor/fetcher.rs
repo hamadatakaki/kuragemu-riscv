@@ -11,14 +11,14 @@ pub const INSTRUCTION_MEMORY_INIT: usize = 0x2000;
 
 pub struct Fetcher {
     pub pc: u32,
-    mem: [u32; INSTRUCTION_MEMORY_SIZE],
+    mem: Box<[u32; INSTRUCTION_MEMORY_SIZE]>,
 }
 
 impl Fetcher {
     pub fn new() -> Self {
         Self {
             pc: INSTRUCTION_MEMORY_INIT as u32,
-            mem: [0; INSTRUCTION_MEMORY_SIZE],
+            mem: Box::new([0; INSTRUCTION_MEMORY_SIZE]),
         }
     }
 

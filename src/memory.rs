@@ -8,13 +8,13 @@ const DATA_MEMORY_SIZE: usize = 0x10000;
 
 #[derive(Clone)]
 pub struct MainMemory {
-    mem: [u32; DATA_MEMORY_SIZE],
+    mem: Box<[u32; DATA_MEMORY_SIZE]>,
 }
 
 impl MainMemory {
     pub fn new() -> Self {
         Self {
-            mem: [0; DATA_MEMORY_SIZE],
+            mem: Box::new([0; DATA_MEMORY_SIZE]),
         }
     }
 
